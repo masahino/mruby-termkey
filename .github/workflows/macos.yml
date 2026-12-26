@@ -9,12 +9,10 @@ on:
     branches: [ master ]
     paths-ignore:
       - '.github/workflows/ubuntu.yml'
-      - '.github/workflows/mingw-w64.yml'
   pull_request:
     branches: [ master ]
     paths-ignore:
       - '.github/workflows/ubuntu.yml'
-      - '.github/workflows/mingw-w64.yml'
 
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
@@ -31,6 +29,8 @@ jobs:
     steps:
     # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
     - uses: actions/checkout@v4
+    - name: Install dependencies
+      run: brew install libtool
     # Runs a single command using the runners shell
     - name: build
       run: rake 

@@ -8,12 +8,10 @@ on:
   push:
     branches: [ master ]
     paths-ignore:
-      - '.github/workflows/mingw-w64.yml'
       - '.github/workflows/macos.yml'
   pull_request:
     branches: [ master ]
     paths-ignore:
-      - '.github/workflows/mingw-w64.yml'
       - '.github/workflows/macos.yml'
 
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
